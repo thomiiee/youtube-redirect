@@ -2,42 +2,40 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Listen on YouTube</title>
-<style>
-body {
-  font-family: Arial, sans-serif;
-  background: #111;
-  color: white;
-  text-align: center;
-  padding: 80px 20px;
-}
-a {
-  display: block;
-  background: #ff0033;
-  color: white;
-  padding: 16px;
-  margin: 20px auto;
-  max-width: 260px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-weight: bold;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Opening YouTube...</title>
 </head>
 <body>
+  <h3>Opening YouTube...</h3>
+  <p>If YouTube doesn't open, 
+    <a href="https://youtu.be/vPORI9ytvT4">
+      click here
+    </a>.
+  </p>
 
-<h2>Listen on YouTube</h2>
-<p>Choose below to open the video.</p>
+  <script>
+    const videoID = "vPORI9ytvT4";
 
-<a href="youtube://www.youtube.com/watch?v=vPORI9ytvT4">
-Open in YouTube App
-</a>
+    const webURL =
+      "https://www.youtube.com/watch?v=" + videoID;
 
-<a href="https://youtu.be/vPORI9ytvT4">
-Open YouTube in Browser
-</a>
+    const appURL =
+      "youtube://www.youtube.com/watch?v=" + videoID;
 
+    const isIOS = /iPhone|iPad|iPod/i.test(
+      navigator.userAgent
+    );
+
+    if (isIOS) {
+      window.location.href = appURL;
+    } else {
+      window.location.href = webURL;
+    }
+
+    setTimeout(() => {
+      window.location.replace(webURL);
+    }, 2000);
+  </script>
 </body>
 </html>
